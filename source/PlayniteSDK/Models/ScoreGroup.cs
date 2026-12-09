@@ -101,4 +101,46 @@ namespace Playnite.SDK.Models
         [Description("LOCNone")]
         None = 10
     }
+
+    /// <summary>
+    /// Specifies tier groups used for combined score.
+    /// </summary>
+    public enum ScoreTier : int
+    {
+        /// <summary>
+        /// Score from 95 to 100.
+        /// </summary>
+        [Description("S-Tier (95-100)")]
+        S = 0,
+
+        /// <summary>
+        /// Score from 85 to 94.
+        /// </summary>
+        [Description("A-Tier (85-94)")]
+        A = 1,
+
+        /// <summary>
+        /// Score from 75 to 84.
+        /// </summary>
+        [Description("B-Tier (75-84)")]
+        B = 2,
+
+        /// <summary>
+        /// Score from 60 to 74.
+        /// </summary>
+        [Description("C-Tier (60-74)")]
+        C = 3,
+
+        /// <summary>
+        /// Score below 60.
+        /// </summary>
+        [Description("D-Tier (0-59)")]
+        D = 4,
+
+        /// <summary>
+        /// No score.
+        /// </summary>
+        [Description("LOCNone")]
+        None = 5
+    }
 }

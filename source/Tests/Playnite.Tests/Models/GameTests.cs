@@ -232,5 +232,34 @@ namespace Playnite.Tests.Models
             game.InstallDirectory = @"SomeString";
             Assert.AreEqual(string.Empty, game.GetInstallDrive());
         }
+
+        [Test]
+        public void CombinedScoreTest()
+        {
+            Assert.IsNull(new Game().CombinedScore);
+            Assert.IsNull(new Game { CriticScore = 90 }.CombinedScore);
+            Assert.IsNull(new Game { CommunityScore = 90 }.CombinedScore);
+            Assert.AreEqual(85, new Game { CriticScore = 90, CommunityScore = 80 }.CombinedScore);
+            Assert.AreEqual(86, new Game { CriticScore = 90, CommunityScore = 81 }.CombinedScore);
+        }
+
+        [TestCase(null, null, ScoreTier.None)]
+        [TestCase(100, null, ScoreTier.None)]
+        [TestCase(100, 100, ScoreTier.S)]
+        [TestCase(95, 95, ScoreTier.S)]
+        [TestCase(94, 95, ScoreTier.S)]
+        [TestCase(94, 94, ScoreTier.A)]
+        [TestCase(85, 85, ScoreTier.A)]
+        [TestCase(84, 84, ScoreTier.B)]
+        [TestCase(75, 75, ScoreTier.B)]
+        [TestCase(74, 74, ScoreTier.C)]
+        [TestCase(60, 60, ScoreTier.C)]
+        [TestCase(59, 59, ScoreTier.D)]
+        [TestCase(0, 0, ScoreTier.D)]
+        public void CombinedScoreTierTest(int? critic, int? community, ScoreTier expected)
+        {
+            var game = new Game { CriticScore = critic, CommunityScore = community };
+            Assert.AreEqual(expected, game.CombinedScoreTier);
+        }
     }
 }

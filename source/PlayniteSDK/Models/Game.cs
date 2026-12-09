@@ -999,7 +999,7 @@ namespace Playnite.SDK.Models
                 OnPropertyChanged(nameof(CriticScoreGroup));
                 OnPropertyChanged(nameof(CriticScoreRating));
                 OnPropertyChanged(nameof(CombinedScore));
-                OnPropertyChanged(nameof(CombinedScoreGroup));
+                OnPropertyChanged(nameof(CombinedScoreTier));
             }
         }
 
@@ -1021,7 +1021,7 @@ namespace Playnite.SDK.Models
                 OnPropertyChanged(nameof(CommunityScoreGroup));
                 OnPropertyChanged(nameof(CommunityScoreRating));
                 OnPropertyChanged(nameof(CombinedScore));
-                OnPropertyChanged(nameof(CombinedScoreGroup));
+                OnPropertyChanged(nameof(CombinedScoreTier));
             }
         }
 
@@ -1414,12 +1414,41 @@ namespace Playnite.SDK.Models
         }
 
         /// <summary>
-        /// Gets game's combined score group.
+        /// Gets game's combined score tier.
         /// </summary>
         [DontSerialize]
-        public ScoreGroup CombinedScoreGroup
+        public ScoreTier CombinedScoreTier
         {
-            get => GetScoreGroup(CombinedScore);
+            get
+            {
+                var score = CombinedScore;
+                if (!score.HasValue)
+                {
+                    return ScoreTier.None;
+                }
+
+                if (score >= 95)
+                {
+                    return ScoreTier.S;
+                }
+
+                if (score >= 85)
+                {
+                    return ScoreTier.A;
+                }
+
+                if (score >= 75)
+                {
+                    return ScoreTier.B;
+                }
+
+                if (score >= 60)
+                {
+                    return ScoreTier.C;
+                }
+
+                return ScoreTier.D;
+            }
         }
 
         /// <summary>

@@ -242,7 +242,7 @@ namespace Playnite.Database
 
         private bool MatchCriticScore(Game game) => IsScoreFilterMatching(filterSettings.CriticScore, game.CriticScoreGroup);
 
-        private bool MatchCombinedScore(Game game) => IsScoreFilterMatching(filterSettings.CombinedScore, game.CombinedScoreGroup);
+        private bool MatchCombinedScore(Game game) => MatchEnumField(filterSettings.CombinedScore, (int)game.CombinedScoreTier);
 
         private bool MatchSeries(Game game) => IsFilterMatchingList(filterSettings.Series, game.SeriesIds, game.Series);
 
