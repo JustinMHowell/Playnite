@@ -1397,7 +1397,7 @@ namespace Playnite.SDK.Models
         }
 
         /// <summary>
-        /// Gets average of critic and community scores. If only one of them is set, that score is returned.
+        /// Gets average of critic and community scores. Returns null unless both scores are set.
         /// </summary>
         [DontSerialize]
         public int? CombinedScore
@@ -1409,7 +1409,7 @@ namespace Playnite.SDK.Models
                     return (int)Math.Round((CriticScore.Value + CommunityScore.Value) / 2.0, MidpointRounding.AwayFromZero);
                 }
 
-                return CriticScore ?? CommunityScore;
+                return null;
             }
         }
 
