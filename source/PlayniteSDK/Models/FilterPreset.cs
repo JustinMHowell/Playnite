@@ -41,6 +41,7 @@ namespace Playnite.SDK.Models
         [Description("LOCInstallSizeLabel")] InstallSize = 28,
         [Description("LOCRecentActivityLabel")] RecentActivity = 29,
         [Description("LOCGameROMTitle")] RomList = 30,
+        [Description("LOCCombinedScore")] CombinedScore = 31,
     }
 
     public enum SortOrderDirection : int
@@ -106,6 +107,7 @@ namespace Playnite.SDK.Models
         public EnumFilterItemProperties UserScore { get; set; }
         public EnumFilterItemProperties CriticScore { get; set; }
         public EnumFilterItemProperties CommunityScore { get; set; }
+        public EnumFilterItemProperties CombinedScore { get; set; }
         public EnumFilterItemProperties LastActivity { get; set; }
         public EnumFilterItemProperties RecentActivity { get; set; }
         public EnumFilterItemProperties Added { get; set; }

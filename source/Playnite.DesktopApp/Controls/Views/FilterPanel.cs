@@ -194,6 +194,9 @@ namespace Playnite.DesktopApp.Controls.Views
             SetLabelTag(nameof(FilterSettings.CriticScore), LOC.CriticScore);
             SetFilterEnumSelectionBoxFilter(nameof(FilterSettings.CriticScore), typeof(ScoreGroup));
 
+            SetLabelTag(nameof(FilterSettings.CombinedScore), LOC.CombinedScore);
+            SetFilterEnumSelectionBoxFilter(nameof(FilterSettings.CombinedScore), typeof(ScoreGroup));
+
             SetLabelTag(nameof(FilterSettings.LastActivity), LOC.GameLastActivityTitle);
             SetFilterEnumSelectionBoxFilter(nameof(FilterSettings.LastActivity), typeof(PastTimeSegment));
 

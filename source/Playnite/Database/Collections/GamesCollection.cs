@@ -51,6 +51,8 @@ namespace Playnite.Database
                 Ignore(a => a.UserScoreGroup).
                 Ignore(a => a.CommunityScoreGroup).
                 Ignore(a => a.CriticScoreGroup).
+                Ignore(a => a.CombinedScore).
+                Ignore(a => a.CombinedScoreGroup).
                 Ignore(a => a.LastActivitySegment).
                 Ignore(a => a.AddedSegment).
                 Ignore(a => a.ModifiedSegment).

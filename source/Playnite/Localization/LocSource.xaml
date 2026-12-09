@@ -658,6 +658,7 @@ More information at https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCUserScore">User Score</sys:String>
     <sys:String x:Key="LOCCriticScore">Critic Score</sys:String>
     <sys:String x:Key="LOCCommunityScore">Community Score</sys:String>
+    <sys:String x:Key="LOCCombinedScore">Combined Score</sys:String>
     <sys:String x:Key="LOCGameScripts">Game scripts</sys:String>
     <sys:String x:Key="LOCApplicationScripts">Application scripts</sys:String>
     <sys:String x:Key="LOCScripts">Scripts</sys:String>

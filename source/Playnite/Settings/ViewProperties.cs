@@ -456,6 +456,21 @@ namespace Playnite
             }
         }
 
+        private ListViewColumnProperty combinedScore = new ListViewColumnProperty(GameField.CombinedScore);
+        public ListViewColumnProperty CombinedScore
+        {
+            get
+            {
+                return combinedScore;
+            }
+
+            set
+            {
+                combinedScore = value;
+                OnPropertyChanged();
+            }
+        }
+
         private ListViewColumnProperty tags = new ListViewColumnProperty(GameField.Tags);
         public ListViewColumnProperty Tags
         {

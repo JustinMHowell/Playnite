@@ -2398,6 +2398,10 @@ namespace Playnite
         /// </summary>
         public const string CommunityScore = "LOCCommunityScore";
         /// <summary>
+        /// Combined Score
+        /// </summary>
+        public const string CombinedScore = "LOCCombinedScore";
+        /// <summary>
         /// Game scripts
         /// </summary>
         public const string GameScripts = "LOCGameScripts";

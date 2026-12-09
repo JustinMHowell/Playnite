@@ -56,6 +56,7 @@ namespace Playnite
                     UserScore?.IsSet == true ||
                     CriticScore?.IsSet == true ||
                     CommunityScore?.IsSet == true ||
+                    CombinedScore?.IsSet == true ||
                     LastActivity?.IsSet == true ||
                     Added?.IsSet == true ||
                     Modified?.IsSet == true ||

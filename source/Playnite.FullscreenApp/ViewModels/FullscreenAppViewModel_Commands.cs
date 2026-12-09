@@ -158,6 +158,9 @@ namespace Playnite.FullscreenApp.ViewModels
                     case GameField.CriticScore:
                         OpenSubEnumFilter("LOCCriticScore", typeof(ScoreGroup), nameof(FilterSettings.CriticScore));
                         break;
+                    case GameField.CombinedScore:
+                        OpenSubEnumFilter("LOCCombinedScore", typeof(ScoreGroup), nameof(FilterSettings.CombinedScore));
+                        break;
                     case GameField.LastActivity:
                         OpenSubEnumFilter("LOCGameLastActivityTitle", typeof(PastTimeSegment), nameof(FilterSettings.LastActivity));
                         break;

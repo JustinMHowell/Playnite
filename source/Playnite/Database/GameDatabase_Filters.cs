@@ -111,6 +111,9 @@ namespace Playnite.Database
             if (!MatchCriticScore(game))
                 return false;
 
+            if (!MatchCombinedScore(game))
+                return false;
+
             if (!MatchSeries(game))
                 return false;
 
@@ -238,6 +241,8 @@ namespace Playnite.Database
         private bool MatchCommunityScore(Game game) => IsScoreFilterMatching(filterSettings.CommunityScore, game.CommunityScoreGroup);
 
         private bool MatchCriticScore(Game game) => IsScoreFilterMatching(filterSettings.CriticScore, game.CriticScoreGroup);
+
+        private bool MatchCombinedScore(Game game) => IsScoreFilterMatching(filterSettings.CombinedScore, game.CombinedScoreGroup);
 
         private bool MatchSeries(Game game) => IsFilterMatchingList(filterSettings.Series, game.SeriesIds, game.Series);
 

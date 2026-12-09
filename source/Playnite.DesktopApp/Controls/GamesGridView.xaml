@@ -413,6 +413,18 @@
         <DataTemplate x:Key="CellTemplateCommunityScore">
             <TextBlock Text="{Binding CommunityScore, Mode=OneWay}" />
         </DataTemplate>
+
+        <DataTemplate x:Key="HeaderTemplateCombinedScore">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{DynamicResource LOCCombinedScore}" />
+                <ContentControl Style="{StaticResource SortIndicator}"
+                                Visibility="{pmrk:Settings ViewSettings.SortingOrder, Converter={StaticResource EnumCompVisibilityConverter}, ConverterParameter={x:Static sdkm:SortOrder.CombinedScore}}"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="CellTemplateCombinedScore">
+            <TextBlock Text="{Binding CombinedScore, Mode=OneWay}" />
+        </DataTemplate>
     </UserControl.Resources>
 
     <ListView x:Name="GridGames" SelectionMode="Extended" BorderThickness="0"
@@ -531,6 +543,8 @@
                                     IsCheckable="True" IsChecked="{Binding ListViewColumns.CriticScore.Visible}" />
                         <MenuItem Header="{DynamicResource LOCCommunityScore}"
                                     IsCheckable="True" IsChecked="{Binding ListViewColumns.CommunityScore.Visible}" />
+                        <MenuItem Header="{DynamicResource LOCCombinedScore}"
+                                    IsCheckable="True" IsChecked="{Binding ListViewColumns.CombinedScore.Visible}" />
                     </ContextMenu>
                 </GridView.ColumnHeaderContextMenu>
             </GridView>

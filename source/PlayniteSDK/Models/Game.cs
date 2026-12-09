@@ -179,7 +179,9 @@ namespace Playnite.SDK.Models
         ///
         RecentActivity = 91,
         ///
-        EnableSystemHdr = 92
+        EnableSystemHdr = 92,
+        ///
+        CombinedScore = 93
     }
 
     /// <summary>
@@ -996,6 +998,8 @@ namespace Playnite.SDK.Models
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(CriticScoreGroup));
                 OnPropertyChanged(nameof(CriticScoreRating));
+                OnPropertyChanged(nameof(CombinedScore));
+                OnPropertyChanged(nameof(CombinedScoreGroup));
             }
         }
 
@@ -1016,6 +1020,8 @@ namespace Playnite.SDK.Models
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(CommunityScoreGroup));
                 OnPropertyChanged(nameof(CommunityScoreRating));
+                OnPropertyChanged(nameof(CombinedScore));
+                OnPropertyChanged(nameof(CombinedScoreGroup));
             }
         }
 
@@ -1388,6 +1394,32 @@ namespace Playnite.SDK.Models
         public ScoreGroup CriticScoreGroup
         {
             get => GetScoreGroup(CriticScore);
+        }
+
+        /// <summary>
+        /// Gets average of critic and community scores. If only one of them is set, that score is returned.
+        /// </summary>
+        [DontSerialize]
+        public int? CombinedScore
+        {
+            get
+            {
+                if (CriticScore.HasValue && CommunityScore.HasValue)
+                {
+                    return (int)Math.Round((CriticScore.Value + CommunityScore.Value) / 2.0, MidpointRounding.AwayFromZero);
+                }
+
+                return CriticScore ?? CommunityScore;
+            }
+        }
+
+        /// <summary>
+        /// Gets game's combined score group.
+        /// </summary>
+        [DontSerialize]
+        public ScoreGroup CombinedScoreGroup
+        {
+            get => GetScoreGroup(CombinedScore);
         }
 
         /// <summary>

@@ -69,6 +69,7 @@ namespace Playnite
         public int? UserScore => Game.UserScore;
         public int? CriticScore => Game.CriticScore;
         public int? CommunityScore => Game.CommunityScore;
+        public int? CombinedScore => Game.CombinedScore;
         public ScoreGroup UserScoreGroup => Game.UserScoreGroup;
         public ScoreGroup CriticScoreGroup => Game.CriticScoreGroup;
         public ScoreGroup CommunityScoreGroup => Game.CommunityScoreGroup;

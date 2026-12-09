@@ -346,6 +346,7 @@ namespace Playnite
                     UserScore?.IsSet == true ||
                     CriticScore?.IsSet == true ||
                     CommunityScore?.IsSet == true ||
+                    CombinedScore?.IsSet == true ||
                     LastActivity?.IsSet == true ||
                     RecentActivity?.IsSet == true ||
                     Added?.IsSet == true ||
@@ -796,6 +797,25 @@ namespace Playnite
             }
         }
 
+        private EnumFilterItemProperties combinedScore;
+        public EnumFilterItemProperties CombinedScore
+        {
+            get
+            {
+                return combinedScore;
+            }
+
+            set
+            {
+                if (combinedScore != value)
+                {
+                    combinedScore = value;
+                    OnPropertyChanged();
+                    OnFilterChanged(nameof(CombinedScore));
+                }
+            }
+        }
+
         private EnumFilterItemProperties lastActivity;
         public EnumFilterItemProperties LastActivity
         {
@@ -1096,6 +1116,12 @@ namespace Playnite
                 filterChanges.Add(nameof(CommunityScore));
             }
 
+            if (CombinedScore != null)
+            {
+                CombinedScore = null;
+                filterChanges.Add(nameof(CombinedScore));
+            }
+
             if (LastActivity != null)
             {
                 LastActivity = null;
@@ -1173,6 +1199,7 @@ namespace Playnite
                 UserScore = UserScore?.ToSdkModel(),
                 CriticScore = CriticScore?.ToSdkModel(),
                 CommunityScore = CommunityScore?.ToSdkModel(),
+                CombinedScore = CombinedScore?.ToSdkModel(),
                 LastActivity = LastActivity?.ToSdkModel(),
                 RecentActivity = RecentActivity?.ToSdkModel(),
                 Added = Added?.ToSdkModel(),
@@ -1209,6 +1236,7 @@ namespace Playnite
                 UserScore = EnumFilterItemProperties.FromSdkModel(settings.UserScore),
                 CriticScore = EnumFilterItemProperties.FromSdkModel(settings.CriticScore),
                 CommunityScore = EnumFilterItemProperties.FromSdkModel(settings.CommunityScore),
+                CombinedScore = EnumFilterItemProperties.FromSdkModel(settings.CombinedScore),
                 LastActivity = EnumFilterItemProperties.FromSdkModel(settings.LastActivity),
                 RecentActivity = EnumFilterItemProperties.FromSdkModel(settings.RecentActivity),
                 Added = EnumFilterItemProperties.FromSdkModel(settings.Added),
@@ -1360,6 +1388,12 @@ namespace Playnite
                 filterChanges.Add(nameof(CommunityScore));
             }
 
+            if (CombinedScore?.Equals(settings.CombinedScore) != true)
+            {
+                CombinedScore = EnumFilterItemProperties.FromSdkModel(settings.CombinedScore);
+                filterChanges.Add(nameof(CombinedScore));
+            }
+
             if (LastActivity?.Equals(settings.LastActivity) != true)
             {
                 LastActivity = EnumFilterItemProperties.FromSdkModel(settings.LastActivity);
@@ -1496,6 +1530,11 @@ namespace Playnite
         public bool ShouldSerializeCommunityScore()
         {
             return CommunityScore?.IsSet == true;
+        }
+
+        public bool ShouldSerializeCombinedScore()
+        {
+            return CombinedScore?.IsSet == true;
         }
 
         public bool ShouldSerializeLastActivity()

@@ -109,6 +109,7 @@ namespace Playnite.DesktopApp.Controls
             AppSettings.ViewSettings.ListViewColumns.AgeRating.PropertyChanged += ListViewColumn_PropertyChanged;
             AppSettings.ViewSettings.ListViewColumns.Categories.PropertyChanged += ListViewColumn_PropertyChanged;
             AppSettings.ViewSettings.ListViewColumns.CommunityScore.PropertyChanged += ListViewColumn_PropertyChanged;
+            AppSettings.ViewSettings.ListViewColumns.CombinedScore.PropertyChanged += ListViewColumn_PropertyChanged;
             AppSettings.ViewSettings.ListViewColumns.CompletionStatus.PropertyChanged += ListViewColumn_PropertyChanged;
             AppSettings.ViewSettings.ListViewColumns.CriticScore.PropertyChanged += ListViewColumn_PropertyChanged;
             AppSettings.ViewSettings.ListViewColumns.Developers.PropertyChanged += ListViewColumn_PropertyChanged;
@@ -319,6 +320,10 @@ namespace Playnite.DesktopApp.Controls
             else if (field == GameField.CommunityScore)
             {
                 newColumn = CreateColumn(field, SortOrder.CommunityScore, "CellTemplateCommunityScore", "HeaderTemplateCommunityScore");
+            }
+            else if (field == GameField.CombinedScore)
+            {
+                newColumn = CreateColumn(field, SortOrder.CombinedScore, "CellTemplateCombinedScore", "HeaderTemplateCombinedScore");
             }
             else if (field == GameField.RecentActivity)
             {
