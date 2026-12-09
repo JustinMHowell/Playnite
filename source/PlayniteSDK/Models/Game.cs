@@ -1427,7 +1427,7 @@ namespace Playnite.SDK.Models
                     return ScoreTier.None;
                 }
 
-                if (score >= 95)
+                if (score >= 92)
                 {
                     return ScoreTier.S;
                 }

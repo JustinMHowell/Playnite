@@ -108,15 +108,15 @@ namespace Playnite.SDK.Models
     public enum ScoreTier : int
     {
         /// <summary>
-        /// Score from 95 to 100.
+        /// Score from 92 to 100.
         /// </summary>
-        [Description("S-Tier (95-100)")]
+        [Description("S-Tier (92-100)")]
         S = 0,
 
         /// <summary>
-        /// Score from 85 to 94.
+        /// Score from 85 to 91.
         /// </summary>
-        [Description("A-Tier (85-94)")]
+        [Description("A-Tier (85-91)")]
         A = 1,
 
         /// <summary>
