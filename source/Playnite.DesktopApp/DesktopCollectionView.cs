@@ -43,6 +43,7 @@ namespace Playnite.DesktopApp
             { GroupableField.UserScore, nameof(GamesCollectionViewEntry.UserScoreGroup) },
             { GroupableField.CommunityScore, nameof(GamesCollectionViewEntry.CommunityScoreGroup) },
             { GroupableField.CriticScore, nameof(GamesCollectionViewEntry.CriticScoreGroup) },
+            { GroupableField.CombinedScore, nameof(GamesCollectionViewEntry.CombinedScoreTier) },
             { GroupableField.LastActivity, nameof(GamesCollectionViewEntry.LastActivitySegment) },
             { GroupableField.RecentActivity, nameof(GamesCollectionViewEntry.RecentActivitySegment) },
             { GroupableField.Added, nameof(GamesCollectionViewEntry.AddedSegment) },
@@ -209,6 +210,7 @@ namespace Playnite.DesktopApp
                 case GroupableField.UserScore:
                 case GroupableField.CriticScore:
                 case GroupableField.CommunityScore:
+                case GroupableField.CombinedScore:
                 case GroupableField.LastActivity:
                 case GroupableField.RecentActivity:
                 case GroupableField.Added:
@@ -507,6 +509,8 @@ namespace Playnite.DesktopApp
                     return oldData.CriticScore != newData.CriticScore;
                 case GroupableField.CommunityScore:
                     return oldData.CommunityScore != newData.CommunityScore;
+                case GroupableField.CombinedScore:
+                    return oldData.CombinedScoreTier != newData.CombinedScoreTier;
                 case GroupableField.LastActivity:
                     return oldData.LastActivity != newData.LastActivity;
                 case GroupableField.RecentActivity:

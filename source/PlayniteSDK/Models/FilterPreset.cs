@@ -78,7 +78,8 @@ namespace Playnite.SDK.Models
         [Description("LOCGameNameTitle")] Name = 23,
         [Description("LOCInstallDriveTitle")] InstallDrive = 24,
         [Description("LOCInstallSizeLabel")] InstallSize = 25,
-        [Description("LOCRecentActivityLabel")] RecentActivity = 26
+        [Description("LOCRecentActivityLabel")] RecentActivity = 26,
+        [Description("LOCCombinedScore")] CombinedScore = 27
     }
 
     public class FilterPresetSettings

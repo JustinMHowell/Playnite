@@ -73,6 +73,7 @@ namespace Playnite
         public ScoreGroup UserScoreGroup => Game.UserScoreGroup;
         public ScoreGroup CriticScoreGroup => Game.CriticScoreGroup;
         public ScoreGroup CommunityScoreGroup => Game.CommunityScoreGroup;
+        public ScoreTier CombinedScoreTier => Game.CombinedScoreTier;
         public ScoreRating UserScoreRating => Game.UserScoreRating;
         public ScoreRating CriticScoreRating => Game.CriticScoreRating;
         public ScoreRating CommunityScoreRating => Game.CommunityScoreRating;
