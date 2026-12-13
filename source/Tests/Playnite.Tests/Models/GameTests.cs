@@ -238,13 +238,16 @@ namespace Playnite.Tests.Models
         {
             Assert.IsNull(new Game().CombinedScore);
             Assert.IsNull(new Game { CriticScore = 90 }.CombinedScore);
-            Assert.IsNull(new Game { CommunityScore = 90 }.CombinedScore);
-            Assert.AreEqual(85, new Game { CriticScore = 90, CommunityScore = 80 }.CombinedScore);
-            Assert.AreEqual(86, new Game { CriticScore = 90, CommunityScore = 81 }.CombinedScore);
+            Assert.AreEqual(85, new Game { CommunityScore = 90 }.CombinedScore);
+            Assert.AreEqual(0, new Game { CommunityScore = 3 }.CombinedScore);
+            Assert.AreEqual(84, new Game { CriticScore = 90, CommunityScore = 80 }.CombinedScore);
+            Assert.AreEqual(86, new Game { CriticScore = 80, CommunityScore = 90 }.CombinedScore);
         }
 
         [TestCase(null, null, ScoreTier.None)]
         [TestCase(100, null, ScoreTier.None)]
+        [TestCase(null, 97, ScoreTier.S)]
+        [TestCase(null, 96, ScoreTier.A)]
         [TestCase(100, 100, ScoreTier.S)]
         [TestCase(95, 95, ScoreTier.S)]
         [TestCase(92, 92, ScoreTier.S)]

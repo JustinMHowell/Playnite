@@ -1397,16 +1397,26 @@ namespace Playnite.SDK.Models
         }
 
         /// <summary>
-        /// Gets average of critic and community scores. Returns null unless both scores are set.
+        /// Gets weighted average of critic and community scores (community weighted higher).
+        /// If only community score is set, returns it minus a penalty. Returns null if there's no community score.
         /// </summary>
         [DontSerialize]
         public int? CombinedScore
         {
             get
             {
+                const double communityWeight = 0.6;
+                const int communityOnlyPenalty = 5;
+
                 if (CriticScore.HasValue && CommunityScore.HasValue)
                 {
-                    return (int)Math.Round((CriticScore.Value + CommunityScore.Value) / 2.0, MidpointRounding.AwayFromZero);
+                    var weighted = (CommunityScore.Value * communityWeight) + (CriticScore.Value * (1 - communityWeight));
+                    return (int)Math.Round(weighted, MidpointRounding.AwayFromZero);
+                }
+
+                if (CommunityScore.HasValue)
+                {
+                    return Math.Max(0, CommunityScore.Value - communityOnlyPenalty);
                 }
 
                 return null;
